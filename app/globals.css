@@ -53,3 +53,40 @@ table{font-size:14px}th{font-size:12px}td{color:#566675}.plant-link{min-height:4
 @container (max-height:28px){.tile strong,.tile span{visibility:hidden}}
 @media(max-width:900px){.section-top{flex-direction:column;align-items:stretch}.workspace nav{justify-content:flex-start}.workspace nav button{flex:1 1 auto}.readable-plant-list{grid-template-columns:1fr}.kpis strong{font-size:28px}}
 @media(max-width:600px){main{padding-left:16px;padding-right:16px}.workspace{padding:14px}.kpis article{padding:16px 12px}.kpis strong{font-size:25px}.kpis article>span{letter-spacing:.3px}.workspace nav{display:grid;grid-template-columns:1fr 1fr}.workspace nav button:first-child{grid-column:1 / -1}.workspace nav button{font-size:14px}.selection-summary button{width:100%}.search input,select,.exclusions-body>input,.replacement-panel input[type=number],.scenario-row input{font-size:16px}.metadata{font-size:12px}.metadata button{margin-left:0}.scope-note{font-size:13px}.group-title b,.group-title span{font-size:12px}.group-title{white-space:normal;height:52px}.group-body{top:52px}.treemap{height:440px}.drop-zone{display:none}.readable-plants summary{font-weight:700;background:#fff8f1;border-radius:5px}.readable-plant-list button{flex-wrap:wrap}.readable-plant-list button>span:nth-child(2){max-width:100%;font-size:13px}.battery-title{font-size:12px;flex-wrap:wrap;min-height:44px}.battery-track{height:50px}.battery-track button strong,.battery-track button small{font-size:12px}.method .eyebrow{font-size:12px}.modal h2{padding-right:12px}.scenario-grid>b{font-size:12px}.scenario-row>span{font-size:12px}.age-summary{grid-template-columns:1fr}.replacement-results{grid-template-columns:1fr}.replacement-results article>span{font-size:12px}.replacement-presets{grid-template-columns:1fr}.exclusion-list input,.replacement-panel input[type=checkbox]{width:20px;height:20px;flex-shrink:0}.chart-caption{line-height:1.6}.distributed-generation{overflow-wrap:anywhere}.empty{padding:24px 8px}}
+
+/* DEV: responsive layout, including short landscape viewports. */
+main,.workspace,.workspace>* , .kpis article,.pie-content>*{min-width:0}
+.workspace nav,.filters,.section-top,.table-toolbar,.selection-summary,.replacement-intro{flex-wrap:wrap}
+.workspace nav button{white-space:normal;min-width:0}
+.table-scroll{max-width:100%;overflow-x:auto}
+.modal{max-width:100%;max-height:calc(100dvh - 40px);overscroll-behavior:contain}
+.pie-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pie-legend span,.selection-summary span,.replacement-panel label{overflow-wrap:anywhere}
+.filters select{min-width:0}
+@media(max-width:600px) and (orientation:portrait){
+ .pie-content{grid-template-columns:minmax(0,1fr)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .treemap{height:clamp(440px,145vw,650px)}
+ .table-toolbar{gap:10px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ header{height:52px}
+ main{padding:16px 3% 0}
+ .metadata{margin:12px 0;gap:10px}
+ .kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+ .kpis article{padding:12px}
+ .kpis strong{font-size:clamp(18px,3vw,28px)}
+ .workspace{padding:14px}
+ .workspace nav{display:flex;flex-wrap:wrap}
+ .workspace nav button{flex:1 1 110px}
+ .filters .search{flex:1 1 200px}
+ .treemap{height:clamp(240px,75dvh,440px)}
+ .pie-content{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .pie-visual svg{max-width: min(100%, 55dvh)}
+ .modal-backdrop{padding:10px}
+ .modal{max-height:calc(100dvh - 20px);padding:20px}
+}
+@media(max-width:480px) and (orientation:landscape){
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pie-content{grid-template-columns:minmax(0,1fr)}
+}
