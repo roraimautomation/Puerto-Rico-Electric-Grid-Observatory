@@ -18,8 +18,9 @@ export async function importInventory(buffer:ArrayBuffer,period:string,sourceUrl
  const previous=await readInventory();if(period<previous.period)throw Error('Se rechaza un período anterior al inventario actual');
  const workbook=XLSX.read(buffer,{type:'array',sheets:['Operating_PR'],dense:true});const sheet=workbook.Sheets.Operating_PR;if(!sheet)throw Error('Falta la hoja Operating_PR');const rows=XLSX.utils.sheet_to_json<Record<string,any>>(sheet,{range:2,defval:''});const assets=normalize(rows);if(assets.length<30||assets.length>300)throw Error('Inventario fuera del rango esperado; se conserva la versión anterior');
  const now=new Date().toISOString();const changed=inventoryKey(previous.assets)!==inventoryKey(assets);
- const next:Inventory=changed?{period,sourceUrl,checkedAt:now,importedAt:now,assets,generatorCount:assets.reduce((s,a)=>s+a.generators,0),history:[...(previous.history||[]),{at:now,period,plants:assets.length,mw:assets.reduce((s,a)=>s+total(a),0)}].slice(-52)}:{...previous,checkedAt:now};
- await env.DB!.prepare('INSERT INTO snapshots (id,payload) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload').bind('current',JSON.stringify(next)).run();return {changed,sourcePeriod:period,period:next.period,checkedAt:next.checkedAt,plants:assets.length,generators:next.generatorCount,mw:assets.reduce((s,a)=>s+total(a),0)};
+ const newer=period>previous.period;
+ const next:Inventory=(changed||newer)?{period,sourceUrl,checkedAt:now,importedAt:now,assets,generatorCount:assets.reduce((s,a)=>s+a.generators,0),history:changed?[...(previous.history||[]),{at:now,period,plants:assets.length,mw:assets.reduce((s,a)=>s+total(a),0)}].slice(-52):previous.history}:{...previous,checkedAt:now};
+ await env.DB!.prepare('INSERT INTO snapshots (id,payload) VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload').bind('current',JSON.stringify(next)).run();return {changed,publicationUpdated:newer,sourcePeriod:period,period:next.period,checkedAt:next.checkedAt,plants:assets.length,generators:next.generatorCount,mw:assets.reduce((s,a)=>s+total(a),0)};
 }
 export async function refreshInventory(){
  const previous=await readInventory();
