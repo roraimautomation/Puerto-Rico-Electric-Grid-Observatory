@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - 'feature/generacion-distribuida-luma-q1-2026'
+      - 'qa'
 permissions:
   contents: read
 jobs:
@@ -28,6 +29,6 @@ jobs:
       - name: TypeScript typecheck
         run: npx tsc --noEmit
       - name: Unit tests (no deployment)
-        run: node --experimental-strip-types --test tests/distributed-generation.test.mjs
+        run: node --experimental-strip-types --test tests/*.test.mjs
       - name: Production build (no deployment)
         run: npm run build
